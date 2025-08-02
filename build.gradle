@@ -1,0 +1,39 @@
+plugins {
+    id 'fabric-loom' version '1.3.10'
+    id 'java'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+base {
+    archivesName = 'amethystfinder'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://oss.sonatype.org/content/repositories/snapshots' }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.4'
+    mappings 'net.fabricmc:yarn:1.21.4+build.2:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.14.21'
+    modImplementation 'meteordevelopment:meteor-client:0.5.5'
+}
+
+loom {
+    runs {
+        client {
+            name = "client"
+            runDir("run")
+            vmArgs.add("-Dfabric.development=true")
+        }
+    }
+}
